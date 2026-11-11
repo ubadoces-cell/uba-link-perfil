@@ -1,0 +1,248 @@
+/* UBA DOCES — Link de Perfil · visual "Noite UBA" v1.0
+   Camada só de visual, carregada por último. Não altera links, conteúdo, API nem banco.
+   Escuro por padrão; segue o modo claro do celular ("Dia UBA") automaticamente. */
+:root{
+  --n-page:#0a0714;
+  --n-glow-1:rgba(123,92,214,.32);
+  --n-glow-2:rgba(201,182,255,.14);
+  --n-glow-3:rgba(74,56,142,.30);
+  --n-grid:rgba(205,198,228,.045);
+  --n-glass:rgba(255,255,255,.035);
+  --n-glass-2:rgba(255,255,255,.055);
+  --n-glass-hover:rgba(201,182,255,.10);
+  --n-header:rgba(16,11,32,.55);
+  --n-nav:rgba(16,11,32,.62);
+  --n-edge:rgba(205,198,228,.13);
+  --n-edge-2:rgba(205,198,228,.24);
+  --n-text:#f5f2fc;
+  --n-muted:#a99fc0;
+  --n-soft:#CDC6E4;
+  --n-accent:#c9b6ff;          /* fundo dos botões principais */
+  --n-on-accent:#22124a;       /* texto sobre o botão principal */
+  --n-accent-ink:#c9b6ff;      /* texto/ícone em destaque */
+  --n-accent-tint:rgba(201,182,255,.12);
+  --n-accent-line:rgba(201,182,255,.32);
+  --n-glow:0 0 0 1px rgba(201,182,255,.35),0 10px 40px -8px rgba(160,128,255,.55);
+  --n-glow-strong:0 0 0 1px rgba(201,182,255,.5),0 16px 50px -8px rgba(160,128,255,.75);
+  --n-shadow:0 30px 60px -35px rgba(0,0,0,.9);
+  --n-shadow-hover:0 40px 70px -35px rgba(0,0,0,.9),0 0 50px -12px rgba(160,128,255,.45);
+  --n-inset:inset 0 1px 0 rgba(255,255,255,.06);
+  --n-hero-bg:radial-gradient(600px 380px at 85% 40%,rgba(123,92,214,.35),transparent 65%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));
+  --n-watermark:rgba(205,198,228,.10);
+  --n-orbit:rgba(201,182,255,.55);
+  --n-script:linear-gradient(100deg,#e7dcff 0%,#c9b6ff 45%,#9d82f0 100%);
+  --n-script-glow:drop-shadow(0 6px 30px rgba(160,128,255,.35));
+  --n-photo-bg:#140e26;
+  --n-tag-bg:rgba(14,10,28,.62);
+  --n-tag-text:#f5f2fc;
+  --n-tag-new-bg:#f6f0e6;
+  --n-tag-new-text:#2b1a55;
+  --n-field:rgba(255,255,255,.04);
+  --n-panel:linear-gradient(170deg,#18112d,#0f0a1e);
+  --n-cta-band:linear-gradient(120deg,rgba(74,56,142,.55),rgba(123,92,214,.35));
+}
+@media (prefers-color-scheme: light){
+:root{
+  --n-page:#f5f1fb;
+  --n-glow-1:rgba(160,128,255,.30);
+  --n-glow-2:rgba(205,198,228,.65);
+  --n-glow-3:rgba(246,240,230,.9);
+  --n-grid:rgba(74,56,142,.055);
+  --n-glass:rgba(255,255,255,.62);
+  --n-glass-2:rgba(255,255,255,.78);
+  --n-glass-hover:rgba(74,56,142,.07);
+  --n-header:rgba(255,255,255,.66);
+  --n-nav:rgba(255,255,255,.72);
+  --n-edge:rgba(74,56,142,.12);
+  --n-edge-2:rgba(74,56,142,.22);
+  --n-text:#1d1336;
+  --n-muted:#6b5f86;
+  --n-soft:#4A388E;
+  --n-accent:#4A388E;
+  --n-on-accent:#ffffff;
+  --n-accent-ink:#5b3fc4;
+  --n-accent-tint:rgba(74,56,142,.08);
+  --n-accent-line:rgba(74,56,142,.25);
+  --n-glow:0 0 0 1px rgba(74,56,142,.15),0 12px 32px -10px rgba(74,56,142,.55);
+  --n-glow-strong:0 0 0 1px rgba(74,56,142,.25),0 18px 42px -10px rgba(74,56,142,.65);
+  --n-shadow:0 24px 50px -30px rgba(52,34,110,.35);
+  --n-shadow-hover:0 34px 60px -30px rgba(52,34,110,.45),0 0 40px -14px rgba(123,92,214,.45);
+  --n-inset:inset 0 1px 0 rgba(255,255,255,.9);
+  --n-hero-bg:radial-gradient(600px 380px at 85% 40%,rgba(160,128,255,.30),transparent 65%),linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.45));
+  --n-watermark:rgba(74,56,142,.10);
+  --n-orbit:rgba(74,56,142,.45);
+  --n-script:linear-gradient(100deg,#4A388E 0%,#6a4fd0 55%,#8f6ff0 100%);
+  --n-script-glow:drop-shadow(0 6px 24px rgba(123,92,214,.22));
+  --n-photo-bg:#efe6d8;
+  --n-tag-bg:rgba(255,255,255,.82);
+  --n-tag-text:#2b1a55;
+  --n-tag-new-bg:#4A388E;
+  --n-tag-new-text:#ffffff;
+  --n-field:rgba(255,255,255,.75);
+  --n-panel:linear-gradient(170deg,#ffffff,#f3eefb);
+  --n-cta-band:linear-gradient(120deg,#4A388E,#6a4fd0);
+}
+}
+
+/* ---------- Fundo ---------- */
+html,body{background:var(--n-page)!important}
+body{
+  color:var(--n-text)!important;
+  background:
+    radial-gradient(900px 600px at 8% -5%,var(--n-glow-1),transparent 60%),
+    radial-gradient(700px 520px at 100% 30%,var(--n-glow-2),transparent 60%),
+    radial-gradient(900px 700px at 50% 110%,var(--n-glow-3),transparent 65%),
+    var(--n-page)!important;
+  background-attachment:fixed!important;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--n-grid) 1px,transparent 1px),linear-gradient(90deg,var(--n-grid) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 80%);
+          mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 80%);
+}
+main,body>section,body>footer,.section,.hero{position:relative;z-index:1}
+
+/* ---------- Topo ---------- */
+.hero{
+  background:transparent!important;color:var(--n-text)!important;
+  overflow:hidden;isolation:isolate;
+}
+.hero::after,.hero:after{
+  content:"UBA"!important;position:absolute!important;left:50%!important;top:46%!important;right:auto!important;bottom:auto!important;
+  width:auto!important;height:auto!important;background:none!important;
+  transform:translate(-50%,-50%)!important;z-index:-1!important;
+  font:900 clamp(170px,46vw,420px)/.8 "Montserrat",sans-serif!important;letter-spacing:-.06em;
+  color:transparent!important;-webkit-text-stroke:1px var(--n-watermark);pointer-events:none;opacity:1!important;
+}
+.sales-highlight{
+  background:var(--n-glass)!important;border:1px solid var(--n-edge)!important;border-radius:999px!important;
+  box-shadow:var(--n-inset)!important;color:var(--n-text)!important;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.sales-prefix,.sales-caption{color:var(--n-muted)!important}
+.sales-caption strong{color:var(--n-text)!important}
+.sales-number{color:var(--n-accent-ink)!important;text-shadow:0 0 24px var(--n-glow-1)}
+.logo-wrap{
+  border-radius:50%!important;background:transparent!important;border:0!important;
+  box-shadow:0 0 0 1px var(--n-edge-2),0 0 0 10px var(--n-glass),0 0 60px -6px rgba(160,128,255,.55)!important;
+  overflow:hidden;
+}
+.logo-wrap img{border-radius:50%!important}
+.eyebrow,.section .eyebrow,.purple .eyebrow,.youtube .eyebrow{color:var(--n-accent-ink)!important;letter-spacing:.16em}
+.hero .eyebrow{
+  display:inline-flex!important;align-items:center;gap:8px;
+  padding:7px 14px 7px 10px;border-radius:999px;
+  background:var(--n-glass);border:1px solid var(--n-edge);color:var(--n-soft)!important;
+}
+.hero .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--n-accent-ink);box-shadow:0 0 10px var(--n-accent-ink)}
+.hero h1,h1{color:var(--n-text)!important;font-weight:800!important;letter-spacing:-.045em!important}
+.serif,.hero .serif{
+  font-family:"Lora",Georgia,serif!important;font-style:italic!important;font-weight:600!important;
+  background:var(--n-script);-webkit-background-clip:text;background-clip:text;color:transparent!important;
+  filter:var(--n-script-glow);
+}
+.hero p{color:var(--n-muted)!important}
+.pill{background:var(--n-glass)!important;border:1px solid var(--n-edge)!important;color:var(--n-text)!important;border-radius:999px!important}
+.primary{
+  background:var(--n-accent)!important;color:var(--n-on-accent)!important;border:0!important;border-radius:999px!important;
+  font-weight:800!important;box-shadow:var(--n-glow)!important;transition:transform .3s ease,box-shadow .3s ease!important;
+}
+.primary:hover{transform:translateY(-2px);box-shadow:var(--n-glow-strong)!important}
+.primary span{
+  display:inline-grid;place-items:center;width:24px;height:24px;margin-left:6px;border-radius:50%;
+  background:var(--n-on-accent);color:var(--n-accent)!important;
+}
+
+/* ---------- Seções ---------- */
+.section,.purple{background:transparent!important;color:var(--n-text)!important}
+.section h2,.purple h2,.youtube h2{color:var(--n-text)!important;font-weight:800!important;letter-spacing:-.04em!important}
+.section-intro,.purple .section-intro{color:var(--n-muted)!important}
+
+/* canais de pedido */
+.card-link{
+  background:linear-gradient(180deg,var(--n-glass-2),var(--n-glass))!important;
+  border:1px solid var(--n-edge)!important;border-radius:999px!important;
+  box-shadow:var(--n-shadow),var(--n-inset)!important;color:var(--n-text)!important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:transform .4s ease,border-color .4s ease,box-shadow .4s ease!important;
+}
+.card-link::before{display:none!important}
+.card-link strong{color:var(--n-text)!important}
+.card-link small{color:var(--n-muted)!important}
+.card-link .icon{border-radius:50%!important;box-shadow:0 0 0 1px var(--n-edge-2)!important}
+.arrow{
+  display:grid!important;place-items:center;width:36px;height:36px;border-radius:50%!important;
+  background:var(--n-accent)!important;color:var(--n-on-accent)!important;box-shadow:var(--n-glow);
+}
+@media(hover:hover){
+  .card-link:hover{transform:translateY(-3px);border-color:var(--n-accent-line)!important;box-shadow:var(--n-shadow-hover)!important}
+}
+.visual,.visual img{border-radius:40px!important}
+.visual{
+  border:1px solid var(--n-edge-2)!important;padding:8px;background:var(--n-glass)!important;
+  box-shadow:var(--n-shadow),0 0 80px -20px rgba(160,128,255,.45)!important;
+}
+.visual img{border-radius:32px!important}
+
+/* cardápio */
+.uba-menu-summary{color:var(--n-muted)!important}
+.uba-menu-summary b{color:var(--n-accent-ink)!important}
+.product-card.uba-menu-card,.product-card{
+  background:linear-gradient(180deg,var(--n-glass-2),var(--n-glass))!important;
+  border:1px solid var(--n-edge)!important;border-radius:28px!important;padding:8px!important;
+  box-shadow:var(--n-shadow),var(--n-inset)!important;color:var(--n-text)!important;
+  transition:transform .45s ease,border-color .45s ease,box-shadow .45s ease!important;
+}
+@media(hover:hover){
+  .product-card:not(.is-unavailable):hover{transform:translateY(-6px);border-color:var(--n-accent-line)!important;box-shadow:var(--n-shadow-hover)!important}
+}
+.product-card.uba-menu-card .uba-card-photo{border-radius:21px!important;overflow:hidden;background:var(--n-photo-bg)!important}
+.product-card.uba-menu-card .uba-card-photo::after{display:none!important}
+.product-card.uba-menu-card .uba-card-info{background:transparent!important;color:var(--n-text)!important}
+.uba-menu-card .uba-card-heading b{color:var(--n-text)!important}
+.uba-menu-card .uba-filling,.uba-menu-card .uba-description{color:var(--n-muted)!important}
+.uba-menu-index{
+  background:none!important;border:0!important;box-shadow:none!important;
+  font-size:30px!important;font-weight:300!important;line-height:1!important;
+  color:transparent!important;-webkit-text-stroke:1px var(--n-accent-ink);
+}
+.product-card.uba-menu-card .uba-price-panel{
+  background:var(--n-glass)!important;border:1px solid var(--n-edge)!important;border-radius:999px!important;
+}
+.uba-menu-card .uba-price span{color:var(--n-muted)!important}
+.uba-menu-card .uba-price strong{color:var(--n-accent-ink)!important}
+.uba-menu-card .uba-price-separator{background:var(--n-edge-2)!important}
+.uba-menu-card .uba-flavor-status,.uba-menu-card .uba-out-of-stock{
+  border-radius:999px!important;background:var(--n-tag-bg)!important;color:var(--n-tag-text)!important;
+  border:1px solid var(--n-edge-2)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.uba-menu-note{color:var(--n-muted)!important}
+
+/* selos, avaliações e YouTube */
+.trust div,.review,.demo{
+  background:var(--n-glass)!important;border:1px solid var(--n-edge)!important;border-radius:24px!important;
+  color:var(--n-text)!important;box-shadow:var(--n-inset)!important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.trust b,.review .name{color:var(--n-text)!important}
+.trust span,.review p,.demo{color:var(--n-muted)!important}
+.demo b,.demo strong{color:var(--n-text)!important}
+.stars{color:var(--n-accent-ink)!important;letter-spacing:.15em}
+.youtube{
+  background:var(--n-cta-band)!important;border:1px solid var(--n-edge-2)!important;border-radius:32px!important;
+  box-shadow:var(--n-shadow)!important;color:#fff!important;
+}
+.youtube h2,.youtube .eyebrow{color:#fff!important}
+.youtube p{color:rgba(255,255,255,.82)!important}
+.youtube a{
+  background:#fff!important;color:#2b1a55!important;border-radius:999px!important;font-weight:800!important;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.4)!important;
+}
+footer,footer b{color:var(--n-muted)!important;background:transparent!important}
+footer b{color:var(--n-text)!important}
+.mini-logo{border-radius:50%!important;overflow:hidden;box-shadow:0 0 0 1px var(--n-edge-2),0 0 30px -4px rgba(160,128,255,.5)!important}
+
+@media (prefers-reduced-motion:reduce){.card-link,.product-card,.primary{transition:none!important}}
+.uba-menu-summary span,.uba-menu-summary span:last-child{color:var(--n-muted)!important;opacity:1!important}

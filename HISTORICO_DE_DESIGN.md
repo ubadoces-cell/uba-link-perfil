@@ -41,3 +41,9 @@
 - **Alteração:** as fotos de 10 sabores estão no próprio projeto em `assets/cardapio/`. Valores à vista e cartão exibidos com tipografia discreta no fundo roxo, abaixo das fotos.
 - **Estoque:** 7 disponíveis, 3 temporariamente indisponíveis.
 - **Preservados:** identidade visual, fontes, links, recursos do site, banco, hero, integrações e demais seções.
+
+## 11/11/2026 — Visual "Noite UBA" (mesmo padrão do UBA Revendedores)
+- **Backup do site:** `backup/2026-11-11-antes-noite-uba` no commit `a2174a000b89680d4ec2b9f63e363eb2131a0f44`.
+- **Alteração:** nova camada `uba-noite-2026.css`, carregada por último: fundo noturno com grade fina e brilho lilás, vidro, cápsulas, Lora itálico em destaque, botões lilás com brilho, cardápio em cartões de vidro. Escuro por padrão; segue automaticamente o modo claro do celular ("Dia UBA").
+- **Preservados:** textos, links, preços, fotos, contador de vendas, API, banco e integrações. Somente CSS.
+- **Reversão:** remover a linha do `uba-noite-2026.css` no `index.html` ou restaurar o branch de backup.
