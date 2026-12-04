@@ -47,3 +47,8 @@
 - **Alteração:** nova camada `uba-noite-2026.css`, carregada por último: fundo noturno com grade fina e brilho lilás, vidro, cápsulas, Lora itálico em destaque, botões lilás com brilho, cardápio em cartões de vidro. Escuro por padrão; segue automaticamente o modo claro do celular ("Dia UBA").
 - **Preservados:** textos, links, preços, fotos, contador de vendas, API, banco e integrações. Somente CSS.
 - **Reversão:** remover a linha do `uba-noite-2026.css` no `index.html` ou restaurar o branch de backup.
+
+## 04/12/2026 — Card "Comprar pelo Quero Delivery"
+- **Backup:** branch `backup/2026-12-04-antes-quero-delivery` no commit `01a06ed07a29759da085e517bea1d17ed5a9649b`.
+- **Alteração:** novo card logo abaixo do iFood, link https://qro.go.link/4waZh, ícone `assets/quero-delivery.png` e regra `.brand-icon-quero` no `uba-atelier-2026.css`. Ordem: iFood, Quero Delivery, Revender, Eventos.
+- **Preservados:** demais textos, links, API, contador e banco.

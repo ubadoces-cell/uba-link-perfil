@@ -153,6 +153,11 @@ h1{
 .card-link .icon.brand-icon-ifood{
   background:#e6d9f5;
 }
+/* Quero Delivery: arquivo original da marca, em moldura branca. */
+.card-link .icon.brand-icon-quero{
+  background:#ffffff;
+  border-color:#d9cbea;
+}
 .card-link .icon.brand-icon-uba{
   background:linear-gradient(145deg,#dccaf3,#c9b2e8);
   border-color:#bba1df;
