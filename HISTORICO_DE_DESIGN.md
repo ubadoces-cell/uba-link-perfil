@@ -52,3 +52,8 @@
 - **Backup:** branch `backup/2026-12-04-antes-quero-delivery` no commit `01a06ed07a29759da085e517bea1d17ed5a9649b`.
 - **Alteração:** novo card logo abaixo do iFood, link https://qro.go.link/4waZh, ícone `assets/quero-delivery.png` e regra `.brand-icon-quero` no `uba-atelier-2026.css`. Ordem: iFood, Quero Delivery, Revender, Eventos.
 - **Preservados:** demais textos, links, API, contador e banco.
+
+## 07/12/2026 — Seção de horários de funcionamento
+- **Alteração:** nova seção "Horários de funcionamento" (depois dos canais de pedido) com o horário do delivery (iFood e Quero Delivery), dos vendedores de rua, onde achar os vendedores e o aviso para conferir os destaques "Horários" no Instagram. O dia de hoje fica destacado.
+- **Versão salva antes desta alteração:** `d15d2dafb0d21f04da9f9f09eb0891e2807bb9bd`.
+- **Para restaurar:** remover a seção `#horarios` e o bloco `data-uba-horarios` do index.html, ou voltar o index.html para o commit acima.

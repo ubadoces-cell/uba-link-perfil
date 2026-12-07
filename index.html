@@ -194,6 +194,46 @@
   </style>
 <link rel="stylesheet" href="uba-atelier-2026.css?v=1">
 <link rel="stylesheet" href="uba-noite-2026.css?v=20261111a">
+
+<style data-uba-horarios>
+  .hr-grid{display:grid;gap:14px;margin-top:18px}
+  @media(min-width:760px){.hr-grid{grid-template-columns:1fr 1fr;align-items:start}}
+  .hr-card{background:linear-gradient(180deg,var(--n-glass-2,rgba(255,255,255,.06)),var(--n-glass,rgba(255,255,255,.03)));border:1px solid var(--n-edge,rgba(205,198,228,.2));border-radius:24px;padding:18px;box-shadow:var(--n-shadow,none),var(--n-inset,none);color:var(--n-text,#2b1a55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .hr-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+  .hr-head strong{display:block;font-size:18px;font-weight:800}
+  .hr-head small{display:block;color:var(--n-muted,#6b5a95);font-size:13px}
+  .hr-ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--n-accent-tint,rgba(74,56,142,.12));box-shadow:0 0 0 1px var(--n-accent-line,rgba(74,56,142,.3))}
+  .hr-list{list-style:none;margin:0;padding:0}
+  .hr-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:14px;font-size:15px}
+  .hr-list li+li{border-top:1px solid var(--n-edge,rgba(205,198,228,.2))}
+  .hr-list li span{color:var(--n-muted,#6b5a95);font-weight:600}
+  .hr-list li b{text-align:right;font-weight:800;display:flex;flex-direction:column;align-items:flex-end}
+  .hr-list li b i{font-style:normal;font-weight:500;font-size:12px;color:var(--n-muted,#6b5a95)}
+  .hr-list li b em{font-style:italic;font-family:Lora,serif;font-weight:500;font-size:12px;color:var(--n-muted,#6b5a95)}
+  .hr-list li.hr-off b{color:var(--n-muted,#6b5a95)}
+  .hr-list li.hr-hoje{background:var(--n-accent-tint,rgba(74,56,142,.12));box-shadow:0 0 0 1px var(--n-accent-line,rgba(74,56,142,.3));border-top-color:transparent}
+  .hr-list li.hr-hoje+li{border-top-color:transparent}
+  .hr-list li.hr-hoje span{color:var(--n-accent-ink,#4A388E)}
+  .hr-list li.hr-hoje span::after{content:"HOJE";margin-left:8px;padding:2px 7px;border-radius:999px;font-size:10px;letter-spacing:.1em;background:var(--n-accent,#4A388E);color:var(--n-on-accent,#fff);vertical-align:middle}
+  .hr-note{margin:12px 2px 0;font-size:13px;color:var(--n-muted,#6b5a95)}
+  .hr-places{margin-top:14px;padding:14px;border-radius:18px;border:1px solid var(--n-edge,rgba(205,198,228,.2))}
+  .hr-places>strong{display:block;margin-bottom:6px;font-size:14px}
+  .hr-places p{margin:6px 0 0;font-size:13px;color:var(--n-muted,#6b5a95)}
+  .hr-places p b{color:var(--n-text,#2b1a55)}
+  .hr-warn{margin-top:14px;padding:14px 16px;border-radius:18px;font-size:13px;background:var(--n-accent-tint,rgba(74,56,142,.12));border:1px solid var(--n-accent-line,rgba(74,56,142,.3));color:var(--n-text,#2b1a55)}
+  .hr-warn a{color:var(--n-accent-ink,#4A388E);font-weight:800}
+</style>
+<script data-uba-horarios>
+  document.addEventListener('DOMContentLoaded',function(){
+    try{
+      var nome=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'America/Fortaleza'}).format(new Date());
+      var dia=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(nome);
+      document.querySelectorAll('#horarios .hr-list li').forEach(function(li){
+        if((' '+li.getAttribute('data-dia')+' ').indexOf(' '+dia+' ')>-1)li.classList.add('hr-hoje');
+      });
+    }catch(e){}
+  });
+</script>
 </head>
 <body>
   <main>
@@ -255,6 +295,50 @@
         </div>
 
         <div class="visual"><img src="assets/equipe.jpg" alt="Equipe UBA DOCES"></div>
+      </div>
+    </section>
+
+    <section class="section" id="horarios">
+      <div class="shell">
+        <div class="eyebrow" style="text-align:left;color:var(--roxo)">Horários de funcionamento</div>
+        <h2>Quando encontrar a UBA.</h2>
+        <p class="section-intro">O delivery e os vendedores de rua têm horários <strong>diferentes</strong>. Confira o que você procura:</p>
+
+        <div class="hr-grid">
+          <article class="hr-card" data-hr="delivery">
+            <div class="hr-head"><span class="hr-ico" aria-hidden="true">🛵</span><div><strong>Delivery</strong><small>Só pelo iFood e pelo Quero Delivery</small></div></div>
+            <ul class="hr-list">
+              <li data-dia="2"><span>Terça</span><b>18h às 22h</b></li>
+              <li data-dia="3"><span>Quarta</span><b>16h às 22h</b></li>
+              <li data-dia="4"><span>Quinta</span><b>18h às 22h</b></li>
+              <li data-dia="5"><span>Sexta</span><b>18h às 22h<em>às vezes abre já às 15h</em></b></li>
+              <li data-dia="6"><span>Sábado</span><b>15h às 22h</b></li>
+              <li data-dia="0 1" class="hr-off"><span>Domingo e segunda</span><b>Sem delivery</b></li>
+            </ul>
+            <p class="hr-note">Para pedir: pesquise <strong>“Uba Doces”</strong> no iFood ou no Quero Delivery, ou toque nos botões de pedido acima.</p>
+          </article>
+
+          <article class="hr-card" data-hr="rua">
+            <div class="hr-head"><span class="hr-ico" aria-hidden="true">🧺</span><div><strong>Vendedores de rua</strong><small>Venda presencial</small></div></div>
+            <ul class="hr-list">
+              <li data-dia="1"><span>Segunda</span><b>15h às 20h</b></li>
+              <li data-dia="2"><span>Terça</span><b>15h às 22h</b></li>
+              <li data-dia="3"><span>Quarta</span><b>15h às 22h</b></li>
+              <li data-dia="4"><span>Quinta</span><b>9h às 12h<i>e</i>15h às 22h</b></li>
+              <li data-dia="5"><span>Sexta</span><b>9h às 12h<i>e</i>15h às 22h</b></li>
+              <li data-dia="6"><span>Sábado</span><b>9h às 12h<i>e</i>15h às 22h</b></li>
+              <li data-dia="0"><span>Domingo</span><b>9h às 12h</b></li>
+            </ul>
+            <div class="hr-places">
+              <strong>Onde achar os vendedores</strong>
+              <p><b>Loja do Koreano:</b> sempre tem vendedor nos horários acima.</p>
+              <p><b>Queiroz e Super Amigos:</b> em revezamento (os vendedores alternam entre os dois).</p>
+              <p><b>Praça:</b> das 18h às 22h, de terça a sábado (fica um vendedor).</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="hr-warn"><strong>Atenção:</strong> os horários podem mudar. Antes de sair, confira os destaques <strong>“Horários”</strong> no Instagram <a href="https://www.instagram.com/ubadocess/">@ubadocess</a>.</div>
       </div>
     </section>
 
